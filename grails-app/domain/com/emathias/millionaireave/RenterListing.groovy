@@ -2,10 +2,10 @@ package com.emathias.millionaireave
 
 class RenterListing {
 
-    Property property;
+    Building building;
     Renter renter;
 
-    static belongsTo = [Property, Renter]
+    static belongsTo = [Building, Renter]
 
     static constraints = {
     }

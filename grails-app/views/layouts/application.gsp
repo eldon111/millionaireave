@@ -1,3 +1,4 @@
+<%@ page import="com.emathias.millionaireave.FormatUtils" %>
 <!DOCTYPE html>
 <!--[if lt IE 7 ]> <html lang="en" class="no-js ie6"> <![endif]-->
 <!--[if IE 7 ]>    <html lang="en" class="no-js ie7"> <![endif]-->
@@ -62,10 +63,21 @@
         <div class="row">
             <div class="col-xs-12 col-sm-4">
                 <div class="well well-sm">
-                    <div class="bold">${playerName}</div>
-                    <div class="bold">${playerAge}</div>
-                    <div class="text-right bold">Cash: <span>${playerMoney}</span></div>
-                    <div class="text-right bold">Cashflow: <span>${playerCashflow}</span></div>
+                    <div class="bold text-center">${playerName}</div>
+                    <table class="bold table table-condensed">
+                        <tr>
+                            <td>Age:</td>
+                            <td class="text-right">${playerAge}</td>
+                        </tr>
+                        <tr>
+                            <td>Cash:</td>
+                            <td class="text-right">${FormatUtils.currencyString(playerCash)}</td>
+                        </tr>
+                        <tr>
+                            <td>Cashflow:</td>
+                            <td class="text-right">${FormatUtils.signedCurrencyString(playerCashflow)}</td>
+                        </tr>
+                    </table>
                 </div>
             </div>
             <div class="col-xs-12 col-sm-8">

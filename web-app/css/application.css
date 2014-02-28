@@ -63,10 +63,15 @@
     background-image:url(/images/google-signin-press-sm.png);
 }
 
-.table-spaced {
-	border-collapse: separate;
-	border-spacing: 20px 1px;
-}
+/*.table-spaced td {*/
+	/*padding-left: 20px;*/
+	/*border-collapse: separate;*/
+	/*border-spacing: 20px 1px;*/
+/*}*/
+
+/*.table-spaced td:first-of-type {*/
+	/*padding-left: 0;*/
+/*}*/
 
 .bold {
 	font-weight: bold;

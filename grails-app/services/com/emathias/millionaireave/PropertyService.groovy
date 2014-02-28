@@ -5,13 +5,13 @@ import grails.transaction.Transactional
 @Transactional
 class PropertyService extends BaseService {
 
-    public List<Property> getOwnedProperties() {
-        Property.findAllByUser(getUser())
+    public List<Building> getOwnedProperties() {
+        Building.findAllByUser(user)
     }
 
-    public Property getOwnedProperty(long propertyId) {
-        getOwnedProperties().each {
-            if (it.getId() == propertyId) {
+    public Building getOwnedProperty(long propertyId) {
+        ownedProperties.each {
+            if (it.id == propertyId) {
                 return it
             }
         }
@@ -19,36 +19,36 @@ class PropertyService extends BaseService {
     }
 
     public List<Renter> getRenters() {
-        Renter.findAllByPropertyInList(ownedProperties)
+        Renter.findAllByBuildingInList(ownedProperties)
     }
 
     public List<Renter> getRentersInProperty(long propertyId) {
         Renter.createCriteria().list {
-            eq('property.id', propertyId)
+            eq('building.id', propertyId)
         }
     }
 
     public int getRentalIncome() {
         int total = 0
-        getRenters().each {
-            total += it.getMonthlyPayment()
+        renters.each {
+            total += it.monthlyPayment
         }
         total
     }
 
     public int getNumOfRenters() {
-        return getRenters().size()
+        return renters.size()
     }
 
     public int getMaxNumOfRenters() {
         int total = 0
-        getOwnedProperties().each {
-            total += it.getNumOfUnits()
+        ownedProperties.each {
+            total += it.numOfUnits
         }
         total
     }
 
     public int getNumOfProperties() {
-        return getOwnedProperties().size()
+        return ownedProperties.size()
     }
 }

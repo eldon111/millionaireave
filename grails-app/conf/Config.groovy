@@ -14,7 +14,8 @@
 grails.project.groupId = 'com.emathias.millionaireave' // change this to alter the default package name and Maven publishing destination
 
 grails.app.context = '/'
-grails.json.legacy.builder = false
+
+grails.plugin.springsecurity.userLookup.userDomainClassName = 'com.emathias.millionaireave.User'
 
 // The ACCEPT header will not be used for content negotiation for user agents containing the following strings (defaults to the 4 major rendering engines)
 grails.mime.disable.accept.header.userAgents = ['Gecko', 'WebKit', 'Presto', 'Trident']
@@ -116,3 +117,24 @@ log4j = {
            'org.hibernate',
            'net.sf.ehcache.hibernate'
 }
+
+grails.plugin.springsecurity.openid.domainClass = 'com.emathias.millionaireave.OpenID'
+//grails.plugin.springsecurity.openid.registration.autocreate = true
+
+grails.plugin.springsecurity.securityConfigType = "Annotation"
+grails.plugin.springsecurity.rejectIfNoRule = false
+grails.plugin.springsecurity.fii.rejectPublicInvocations = false
+
+// Added by the Spring Security Core plugin:
+grails.plugin.springsecurity.userLookup.userDomainClassName = 'com.emathias.millionaireave.User'
+grails.plugin.springsecurity.userLookup.authorityJoinClassName = 'com.emathias.millionaireave.UserRole'
+grails.plugin.springsecurity.authority.className = 'com.emathias.millionaireave.Role'
+//grails.plugin.springsecurity.controllerAnnotations.staticRules = [
+//	'/':                              ['permitAll'],
+//	'/index':                         ['permitAll'],
+//	'/index.gsp':                     ['permitAll'],
+//	'/**/js/**':                      ['permitAll'],
+//	'/**/css/**':                     ['permitAll'],
+//	'/**/images/**':                  ['permitAll'],
+//	'/**/favicon.ico':                ['permitAll']
+//]

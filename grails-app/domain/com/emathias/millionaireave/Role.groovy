@@ -1,12 +1,16 @@
 package com.emathias.millionaireave
 
-class Role {
+import org.springframework.security.core.GrantedAuthority
 
-    String role;
+class Role implements GrantedAuthority {
 
-    static hasMany = [users:User]
-    static belongsTo = [User]
+	String authority
 
-    static constraints = {
-    }
+	static mapping = {
+		cache true
+	}
+
+	static constraints = {
+		authority blank: false, unique: true
+	}
 }

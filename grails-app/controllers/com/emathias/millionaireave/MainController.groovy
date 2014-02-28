@@ -10,7 +10,7 @@ class MainController {
     def index() {
         def model = [:]
 
-        // property info
+        // building info
         model['rentalIncome'] = propertyService.rentalIncome
         model['numOfProperties'] = propertyService.numOfProperties
         model['numOfRenters'] = propertyService.numOfRenters

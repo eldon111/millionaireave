@@ -2,15 +2,19 @@ package com.emathias.millionaireave
 
 class ApplicationFilters {
 
+	UserService userService
+
     def filters = {
         all(controller:'*', action:'*') {
             before = {
             }
             after = { Map model ->
-                model['playerName'] = "T-Bone"
-                model['playerMoney'] = "9999"
-                model['playerAge'] = "36y 5m"
-                model['playerCashflow'] = "600"
+				if (model) {
+					model['playerName'] = userService.playerFullName
+					model['playerCash'] = userService.cash
+					model['playerAge'] = userService.ageString
+					model['playerCashflow'] = userService.monthlyCashflow
+				}
             }
             afterView = { Exception e ->
             }

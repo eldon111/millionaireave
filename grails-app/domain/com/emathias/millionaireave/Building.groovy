@@ -1,8 +1,6 @@
 package com.emathias.millionaireave
 
-import com.emathias.millionaireave.Quality
-
-class Property {
+class Building {
 
     User user;
     Loan mortgage;
@@ -10,7 +8,7 @@ class Property {
     Integer numOfUnits;
     Integer value;
     Quality quality;
-    PropertyType propertyType;
+    BuildingType buildingType;
 
     static belongsTo = [User]
 

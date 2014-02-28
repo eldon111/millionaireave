@@ -21,7 +21,7 @@
         <div class="col-xs-12 col-sm-7">
             <dl class="dl-horizontal">
                 <dt>Type</dt>
-                <dd class="text-right">${property.propertyType.name}</dd>
+                <dd class="text-right">${property.buildingType.name}</dd>
                 <dt>Quality</dt>
                 <dd class="text-right">${property.quality.name}</dd>
                 <dt>Units</dt>

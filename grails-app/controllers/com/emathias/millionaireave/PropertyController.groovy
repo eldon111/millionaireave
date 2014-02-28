@@ -7,20 +7,20 @@ class PropertyController {
 
     def list() {
         //TEMP
-        new Property(name:'some property',
-                user: propertyService.getUser(),
+        new Building(name:'some building',
+                user: propertyService.user,
                 numOfUnits: 1,
                 value: 100,
                 quality: Quality.STANDARD,
-                propertyType: PropertyType.RESIDENTIAL).save()
-        new Property(name:'some property',
-                user: propertyService.getUser(),
+                buildingType: BuildingType.RESIDENTIAL).save()
+        new Building(name:'some building',
+                user: propertyService.user,
                 numOfUnits: 2,
                 value: 2000,
                 quality: Quality.PLUSH,
-                propertyType: PropertyType.COMMERCIAL).save()
+                buildingType: BuildingType.COMMERCIAL).save()
 
-        Property[] ownedProperties = propertyService.ownedProperties
+        Building[] ownedProperties = propertyService.ownedProperties
         def rentersByProperty = [:]
         ownedProperties.each {
             rentersByProperty[it.id] = propertyService.getRentersInProperty(it.id)
@@ -37,7 +37,7 @@ class PropertyController {
         // TODO: remove after testing
         renterService.refreshRenterListings();
 
-        long propertyId = params.long('propertyId');
+        long propertyId = params.long('id');
         return ['renterListings':renterService.getRenterListings(propertyId),
                 'property':propertyService.getOwnedProperty(propertyId)]
     }

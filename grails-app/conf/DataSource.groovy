@@ -29,7 +29,10 @@ environments {
     production {
         dataSource {
             dbCreate = "update"
-            url = "jdbc:postgresql://ec2-54-204-47-58.compute-1.amazonaws.com:5432/d173tdu6s4dkbk?user=agjkjazxbvejoc&password=1S4UA1w72l4kXEyKvkKb-ZUgVa&ssl=true"
+            url = "jdbc:mysql://millionaireave-dev.cxgg03a7sxcz.us-east-1.rds.amazonaws.com:3306/ma_dev"
+			driverClassName = "com.mysql.jdbc.Driver"
+			username = "mauser"
+			password = "mapassword"
 //            url = "jdbc:h2:prodDb;MVCC=TRUE;LOCK_TIMEOUT=10000;DB_CLOSE_ON_EXIT=FALSE"
 //            properties {
 //               // Documentation for Tomcat JDBC Pool

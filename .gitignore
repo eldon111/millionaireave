@@ -1,5 +1,6 @@
 *.eml
 *.iml
+*.log
 /.idea/
 /target/
 /out/

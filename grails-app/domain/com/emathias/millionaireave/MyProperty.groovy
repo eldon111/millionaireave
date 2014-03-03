@@ -1,6 +1,6 @@
 package com.emathias.millionaireave
 
-class Building {
+class MyProperty {
 
     User user;
     Loan mortgage;
@@ -8,7 +8,7 @@ class Building {
     Integer numOfUnits;
     Integer value;
     Quality quality;
-    BuildingType buildingType;
+    PropertyType propertyType;
 
     static belongsTo = [User]
 

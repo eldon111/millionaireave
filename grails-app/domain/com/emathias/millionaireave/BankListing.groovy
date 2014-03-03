@@ -3,10 +3,10 @@ package com.emathias.millionaireave
 class BankListing {
 
     User user
-    Building property
-    static belongsTo = [Building, User];
+    MyProperty myProperty
+    static belongsTo = [MyProperty, User];
 
     static constraints = {
-        property unique: true
+        myProperty unique: true
     }
 }

@@ -17,7 +17,7 @@ class LoanService extends BaseService {
         return total;
     }
 
-    int getLoanBalance() {
+    int getLoansBalance() {
         int total = 0;
         getLoans().each {
             total -= it.getAmount();

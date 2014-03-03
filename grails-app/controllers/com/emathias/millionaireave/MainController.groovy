@@ -10,22 +10,22 @@ class MainController {
     def index() {
         def model = [:]
 
-        // building info
+        // myProperty info
         model['rentalIncome'] = propertyService.rentalIncome
         model['numOfProperties'] = propertyService.numOfProperties
         model['numOfRenters'] = propertyService.numOfRenters
         model['maxNumOfRenters'] = propertyService.maxNumOfRenters
 
-        // loan info
-        model['loanOutgo'] = loanService.loanOutgo
-        model['loanBalance'] = loanService.loanBalance
-
-        // bill info
-        model['billOutgo'] = billService.billOutgo
-
         // job info
         model['jobIncome'] = jobService.jobIncome
         model['jobSummaries'] = jobService.jobSummaries
+
+        // loan info
+        model['loanOutgo'] = loanService.loanOutgo
+        model['loansBalance'] = loanService.loansBalance
+
+        // bill info
+        model['billOutgo'] = billService.billOutgo
 
         return model
     }

@@ -14,7 +14,7 @@
     <script type="text/javascript" src="${resource(dir: 'js', file: 'bootstrap.min.js')}"></script>
     <script type="text/javascript" src="${resource(dir: 'js', file: 'application.js')}"></script>
     <link rel="stylesheet" href="${resource(dir: 'css', file: 'bootstrap.min.css')}" type="text/css"/>
-    <link rel="stylesheet" href="${resource(dir: 'css', file: 'bootstrap-theme.min.css')}" type="text/css"/>
+    %{--<link rel="stylesheet" href="${resource(dir: 'css', file: 'bootstrap-theme.min.css')}" type="text/css"/>--}%
     <link rel="stylesheet" href="${resource(dir: 'css', file: 'application.css')}" type="text/css"/>
     <g:javascript library="application"/>
     <g:layoutHead/>
@@ -52,7 +52,7 @@
                                style="margin-right:5px;margin-bottom:5px;">End Turn</a>
                         </div>
                     </div>
-                    <h1 class="col-xs-12 col-sm-7 pull-left clickable link">
+                    <h1 class="hidden-xs col-sm-7 pull-left clickable link">
                         Millionaire Ave
                         <a style="display:none;" class="target-link" href="/">Home Page</a>
                     </h1>
@@ -61,10 +61,10 @@
         </div>
 
         <div class="row">
-            <div class="col-xs-12 col-sm-4">
+            <div class="col-xs-12 col-sm-3">
                 <div class="well well-sm">
                     <div class="bold text-center">${playerName}</div>
-                    <table class="bold table table-condensed">
+                    <table class="bold table-info">
                         <tr>
                             <td>Age:</td>
                             <td class="text-right">${playerAge}</td>
@@ -80,10 +80,10 @@
                     </table>
                 </div>
             </div>
-            <div class="col-xs-12 col-sm-8">
-                <div class="well well-sm">
+            <div class="col-xs-12 col-sm-9">
+                %{--<div class="well well-sm">--}%
                     <g:layoutBody/>
-                </div>
+                %{--</div>--}%
             </div>
         </div>
     </div>

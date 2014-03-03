@@ -1,6 +1,6 @@
 @media (min-width: 768px) {
 	.container {
-		max-width: 750px;
+		width: 864px;
 	}
 	dl {
 		margin-left: 40px;
@@ -10,7 +10,7 @@
 	}
 }
 
-@media (max-width: 767px) {
+@media (max-width: 991px) {
 	/*.container {*/
 		/*min-width: 400px;*/
 	/*}*/
@@ -102,6 +102,16 @@
 }
 
 .well {
-	border-radius: 12px;
-	margin-bottom: 10px;
+	border-radius: 6px;
+	/*margin-bottom: 10px;*/
+}
+
+.table-info {
+	width: 100%;
+	text-align: right;
+}
+
+.table-info td:first-child,
+.table-info th:first-child {
+	text-align: left;
 }

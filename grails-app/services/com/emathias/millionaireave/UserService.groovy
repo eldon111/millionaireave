@@ -12,7 +12,6 @@ class UserService extends BaseService implements TurnSensitive {
 
     String getPlayerFullName() {
         return " ${user.firstname} ${user.lastname}";
-//        return String.format("%s %s", user.firstname, user.lastname);
     }
 
     public int getCash() {

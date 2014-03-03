@@ -2,13 +2,13 @@ package com.emathias.millionaireave
 
 class RealtyListing {
 
-    User buyer;
-    Building property;
-    Integer askingPrice;
-    Integer offeredPrice;
-    Boolean offerAccepted;
+    User user;
+    MyProperty myProperty;
+    int askingPrice;
+    int offeredPrice;
+    boolean offerAccepted;
 
-    static belongsTo = [User, Building]
+    static belongsTo = [User, MyProperty]
 
     static constraints = {
     }

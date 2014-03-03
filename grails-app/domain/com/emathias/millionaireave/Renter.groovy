@@ -2,15 +2,15 @@ package com.emathias.millionaireave
 
 class Renter {
 
-    Building building;
+    MyProperty myProperty;
     String name;
     Integer monthlyPayment;
     Integer monthsLeftOnLease;
     Float reliability;
 
-    static belongsTo = [Building]
+    static belongsTo = [MyProperty]
 
     static constraints = {
-		building nullable: true
+		myProperty nullable: true
     }
 }

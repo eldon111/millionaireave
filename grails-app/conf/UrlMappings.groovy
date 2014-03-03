@@ -9,5 +9,14 @@ class UrlMappings {
 
         "/"(controller: "main")
         "500"(view:'main/error')
+
+		"/login/auth" {
+			controller = 'openId'
+			action = 'auth'
+		}
+		"/login/openIdCreateAccount" {
+			controller = 'openId'
+			action = 'createAccount'
+		}
 	}
 }

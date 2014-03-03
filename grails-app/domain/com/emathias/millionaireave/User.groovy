@@ -35,6 +35,8 @@ class User implements UserDetails {
 		password column: '`password`'
 	}
 
+	User() {}
+
 	User(String username, String firstname, String lastname) {
 		this.username = username
 		this.firstname = firstname

@@ -1,5 +1,6 @@
 package com.emathias.millionaireave
 
+import grails.plugin.cache.Cacheable
 import org.apache.commons.lang.RandomStringUtils
 import org.springframework.security.core.context.SecurityContextHolder
 import org.springframework.security.openid.OpenIDAuthenticationToken
@@ -8,33 +9,16 @@ import org.springframework.stereotype.Service
 @Service
 public abstract class BaseService {
 
+	@Cacheable("user")
     public User getUser() {
-
 		try {
 			return (User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
 		} catch (Exception e) {
-			User user = createAnonymousUser(RandomStringUtils.randomAlphanumeric(20)).save();
-			OpenIDAuthenticationToken token = new OpenIDAuthenticationToken(user, user.getAuthorities(), "url", null);
+			User user = createAnonymousUser(RandomStringUtils.randomAlphanumeric(20)).save(flush: true);
+			OpenIDAuthenticationToken token = new OpenIDAuthenticationToken(user, user.authorities, "url", null);
 			SecurityContextHolder.getContext().setAuthentication(token);
-//			saveUser(user);
 			return user;
 		}
-
-        // TEMP
-//        if (User.count > 0) {
-//            return User.findAll()[0];
-//        }
-
-
-//		try {
-//			return (User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-//		} catch (Exception e) {
-//			User user = createAnonymousUser(RandomStringUtils.randomAlphanumeric(20));
-//			OpenIDAuthenticationToken token = new OpenIDAuthenticationToken(user, user.getAuthorities(), "url", null);
-//			SecurityContextHolder.getContext().setAuthentication(token);
-//			saveUser(user);
-//        return user
-//		}
     }
 
     public User getUser(String username) {

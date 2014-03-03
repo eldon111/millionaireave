@@ -1,14 +1,14 @@
 package millionaireave
 
-import com.emathias.millionaireave.Building
+import com.emathias.millionaireave.MyProperty
 import grails.test.mixin.TestFor
 import spock.lang.Specification
 
 /**
  * See the API for {@link grails.test.mixin.domain.DomainClassUnitTestMixin} for usage instructions
  */
-@TestFor(Building)
-class BuildingSpec extends Specification {
+@TestFor(MyProperty)
+class MyPropertySpec extends Specification {
 
     def setup() {
     }

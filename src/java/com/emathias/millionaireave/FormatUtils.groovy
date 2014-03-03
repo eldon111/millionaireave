@@ -13,7 +13,7 @@ class FormatUtils {
 	}
 
 	static String signedCurrencyString(amount) {
-		if (!amount) { return "\$0" }
+		if (!amount?.toLong()) { return "\$0" }
 		return scur.format(amount.toLong())
 	}
 }

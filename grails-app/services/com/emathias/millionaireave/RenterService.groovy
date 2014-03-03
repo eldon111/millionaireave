@@ -13,27 +13,27 @@ class RenterService extends BaseService implements TurnSensitive {
     private static final double REFRESH_CHANCE = 0.7;
     private final Random random = new Random();
 
-    List<RenterListing> getRenterListings(long buildingId) {
+    List<RenterListing> getRenterListings(long propertyId) {
         RenterListing.createCriteria().list {
-            eq('building.id', buildingId)
+            eq('myProperty.id', propertyId)
         }
     }
 
     def leaseToRenter(String renterListingId) throws InvalidPropertyException {
-        List<Building> properties = propertyService.ownedProperties
+        List<MyProperty> properties = propertyService.ownedProperties
 
         RenterListing renterListing = RenterListing.get(renterListingId);
-        List<Renter> renters = Renter.findAllByBuilding(renterListing.building);
+        List<Renter> renters = Renter.findAllByProperty(renterListing.myProperty);
 
-//		for (Building building : properties) {
-//			for (RenterListing renterListing : getRenterListings(building.getId())) {
+//		for (MyProperty myProperty : properties) {
+//			for (RenterListing renterListing : getRenterListings(myProperty.getId())) {
 //				if (renterListing.getId().equals(renterListingId)) {
-        if (renters.size() >= renterListing.building.numOfUnits) {
-            throw new InvalidPropertyException("This building already has enough renters!");
+        if (renters.size() >= renterListing.myProperty.numOfUnits) {
+            throw new InvalidPropertyException("This property already has enough renters!");
         }
 
 //		renters.add(renterListing.getRenter());
-        renterListing.renter.setBuilding(renterListing.building)
+        renterListing.renter.setProperty(renterListing.myProperty)
         renterListing.renter.save()
         renterListing.delete()
 
@@ -51,20 +51,21 @@ class RenterService extends BaseService implements TurnSensitive {
         renterListings.each {
             if (Math.random() < REFRESH_CHANCE) {
                 it.renter.properties = generateRandomRenterProperties();
+				it.save()
             }
         }
     }
 
-    private void ensureTargetRenterCount(List<RenterListing> renterListings, Building building) {
+    private void ensureTargetRenterCount(List<RenterListing> renterListings, MyProperty property) {
         int variance = random.nextInt(MAX_LISTING_VARIANCE) + 1;
         variance *= (random.nextBoolean() ? -1 : 1);
         int newTarget = TARGET_RENTER_LISTINGS + variance;
 
         while (renterListings.size() != newTarget) {
             if (renterListings.size() < newTarget) {
-                Renter renter = new Renter(generateRandomRenterProperties());
-				renter.save()
-                renterListings.add(new RenterListing(building: building, renter: renter));
+                Renter renter = new Renter(generateRandomRenterProperties()).save()
+				RenterListing renterListing = new RenterListing(myProperty: property, renter: renter)
+                renterListings.add(renterListing);
             } else {
                 renterListings.remove(0).delete();
             }

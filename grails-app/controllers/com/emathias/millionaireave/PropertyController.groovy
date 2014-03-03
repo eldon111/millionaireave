@@ -5,25 +5,29 @@ class PropertyController {
     PropertyService propertyService
     RenterService renterService
 
+	def index() {
+		redirect(action: "list")
+	}
+
     def list() {
         //TEMP
-        new Building(name:'some building',
+        new MyProperty(name:'some property',
                 user: propertyService.user,
                 numOfUnits: 1,
                 value: 100,
                 quality: Quality.STANDARD,
-                buildingType: BuildingType.RESIDENTIAL).save()
-        new Building(name:'some building',
+                propertyType: PropertyType.RESIDENTIAL).save()
+        new MyProperty(name:'some property',
                 user: propertyService.user,
                 numOfUnits: 2,
                 value: 2000,
                 quality: Quality.PLUSH,
-                buildingType: BuildingType.COMMERCIAL).save()
+                propertyType: PropertyType.COMMERCIAL).save()
 
-        Building[] ownedProperties = propertyService.ownedProperties
+        MyProperty[] ownedProperties = propertyService.ownedProperties
         def rentersByProperty = [:]
         ownedProperties.each {
-            rentersByProperty[it.id] = propertyService.getRentersInProperty(it.id)
+            rentersByProperty[it.id] = propertyService.getRentersInProperty(it)
         }
 
         return ['properties':ownedProperties, 'rentersByProperty':rentersByProperty]
@@ -41,6 +45,13 @@ class PropertyController {
         return ['renterListings':renterService.getRenterListings(propertyId),
                 'property':propertyService.getOwnedProperty(propertyId)]
     }
+
+	def available() {
+		// TODO: remove after testing
+		propertyService.refreshAvailableProperties()
+
+		[properties: propertyService.availableProperties]
+	}
 
 //    @RequestMapping("/leaseto/{renterListingId}")
 //    @ResponseBody

@@ -119,7 +119,11 @@ log4j = {
 }
 
 grails.plugin.springsecurity.openid.domainClass = 'com.emathias.millionaireave.OpenID'
-//grails.plugin.springsecurity.openid.registration.autocreate = true
+grails.plugin.springsecurity.openid.registration.requiredAttributes = [
+		email: "http://axschema.org/contact/email",
+		firstname: "http://axschema.org/namePerson/first",
+		lastname: "http://axschema.org/namePerson/last"
+]
 
 grails.plugin.springsecurity.securityConfigType = "Annotation"
 grails.plugin.springsecurity.rejectIfNoRule = false

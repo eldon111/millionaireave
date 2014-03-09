@@ -57,16 +57,16 @@ class JobService extends BaseService implements TurnSensitive {
 
     void applyForJob(Job job) {
         JobListing jobListing = JobListing.findByJob job
-        if (jobListing != null && !jobListing.getUser() == getUser()) {
+        if (jobListing != null && !jobListing.user == user) {
             return
         }
-        if (getJobHours() >= MAX_WEEKLY_HOURS) {
+        if (jobHours >= MAX_WEEKLY_HOURS) {
             return
         }
-        if (getJobs().size() >= MAX_JOBS) {
+        if (jobs.size() >= MAX_JOBS) {
             return
         }
-        job.setUser(getUser())
+        job.setUser(user)
         job.save()
         jobListing.delete()
     }

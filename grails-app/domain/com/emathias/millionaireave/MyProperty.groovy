@@ -14,6 +14,7 @@ class MyProperty {
 
     static constraints = {
         mortgage nullable: true
+        user nullable: true
     }
 
     public int getRentalIncome() {

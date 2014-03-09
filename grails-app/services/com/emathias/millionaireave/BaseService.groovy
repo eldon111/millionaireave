@@ -12,7 +12,8 @@ public abstract class BaseService {
 	@Cacheable("user")
     public User getUser() {
 		try {
-			return (User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+            User u = (User) SecurityContextHolder.getContext().getAuthentication().getPrincipal()
+            return User.get(u.id)
 		} catch (Exception e) {
 			User user = createAnonymousUser(RandomStringUtils.randomAlphanumeric(20)).save(flush: true);
 			OpenIDAuthenticationToken token = new OpenIDAuthenticationToken(user, user.authorities, "url", null);

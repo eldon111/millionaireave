@@ -30,7 +30,42 @@ class PropertyService extends BaseService implements TurnSensitive {
 		realtyListings.collect { it.myProperty };
 	}
 
-	public List<RealtyListing> getRealtyListings() {
+    public void purchaseProperty(long listingId, boolean cashPurchase) {
+        RealtyListing realtyListing = RealtyListing.get(listingId)
+        Loan mortgage
+        if (!cashPurchase) {
+            mortgage = generateMortgageForProperty(realtyListing.myProperty)
+            mortgage.user = user
+            if (user.cash < mortgage.downPayment) {
+                return
+            }
+            user.cash -= mortgage.downPayment
+            realtyListing.myProperty.mortgage = mortgage
+            mortgage.save()
+        } else {
+            if (user.cash < realtyListing.myProperty.value) {
+                return
+            }
+            user.cash -= realtyListing.myProperty.value
+        }
+        realtyListing.myProperty.user = user
+        user.save()
+        realtyListing.myProperty.save()
+        realtyListing.delete()
+    }
+
+    Loan generateMortgageForProperty(MyProperty myProperty) {
+        // TODO: real mortgage generation
+        new Loan(
+                name: "${myProperty.name} mortgage",
+                balance: myProperty.value,
+                monthlyPayment: 200,
+                loanType: LoanType.MORTGAGE,
+                importance: Importance.STANDARD
+        )
+    }
+
+    public List<RealtyListing> getRealtyListings() {
 		RealtyListing.findAllByUser(user)
 	}
 
@@ -66,14 +101,13 @@ class PropertyService extends BaseService implements TurnSensitive {
 		}
 	}
 
-	private MyProperty generateRandomMyPropertyProperties() {
+	private static MyProperty generateRandomMyPropertyProperties() {
 		MyProperty property = new MyProperty()
 		property.name = RandomStringUtils.randomAscii(10)
 		property.numOfUnits = RandomUtils.nextInt(4) + 1
 		property.propertyType = PropertyType.RESIDENTIAL
 		property.quality = Quality.STANDARD
 		property.value = 100
-		property.user = getUser()
 		property.save()
 		return property
 	}

@@ -4,7 +4,7 @@ class Loan {
 
     User user;
     String name;
-    Integer amount;
+    Integer balance;
     Integer downPayment;
     Integer monthlyPayment;
     LoanType loanType;
@@ -13,5 +13,6 @@ class Loan {
     static belongsTo = [User]
 
     static constraints = {
+        user nullable: true
     }
 }

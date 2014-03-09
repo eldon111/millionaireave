@@ -10,20 +10,6 @@ class PropertyController {
 	}
 
     def list() {
-        //TEMP
-        new MyProperty(name:'some property',
-                user: propertyService.user,
-                numOfUnits: 1,
-                value: 100,
-                quality: Quality.STANDARD,
-                propertyType: PropertyType.RESIDENTIAL).save()
-        new MyProperty(name:'some property',
-                user: propertyService.user,
-                numOfUnits: 2,
-                value: 2000,
-                quality: Quality.PLUSH,
-                propertyType: PropertyType.COMMERCIAL).save()
-
         MyProperty[] ownedProperties = propertyService.ownedProperties
         def rentersByProperty = [:]
         ownedProperties.each {
@@ -50,8 +36,13 @@ class PropertyController {
 		// TODO: remove after testing
 		propertyService.refreshAvailableProperties()
 
-		[properties: propertyService.availableProperties]
+		[listings: propertyService.realtyListings]
 	}
+
+    def buy() {
+        propertyService.purchaseProperty(params.long("id"), true)
+        redirect(action: "list")
+    }
 
 //    @RequestMapping("/leaseto/{renterListingId}")
 //    @ResponseBody

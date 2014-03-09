@@ -42,5 +42,6 @@ class UserService extends BaseService implements TurnSensitive {
         User u = user;
         u.turn++;
         u.cash += monthlyCashflow;
+        u.save()
     }
 }

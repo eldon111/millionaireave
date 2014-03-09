@@ -11,6 +11,7 @@ class MyProperty {
     PropertyType propertyType;
 
     static belongsTo = [User]
+    static hasMany = [renters: Renter]
 
     static constraints = {
         mortgage nullable: true
@@ -18,12 +19,12 @@ class MyProperty {
     }
 
     public int getRentalIncome() {
-//		int total = 0;
+//		int total = 0
 //		for (Renter renter : renters) {
-//			total += renter.getMonthlyPayment();
+//			total += renter.monthlyPayment
 //		}
-//		return total;
-        return 0;
+        renters.sum {it.monthlyPayment} as int
+//		return total
     }
 
     int getTotalIncome() {
@@ -36,7 +37,7 @@ class MyProperty {
     }
 
     int getMortgagePayment() {
-        mortgage?.monthlyPayment
+        mortgage?.monthlyPayment ?: 0
 //        if (getMortgage() != null) {
 //            return getMortgage().getMonthlyPayment();
 //        } else {

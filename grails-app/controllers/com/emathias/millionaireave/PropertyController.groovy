@@ -20,7 +20,8 @@ class PropertyController {
     }
 
     def show() {
-        return ['property':propertyService.getOwnedProperty(params.long('id'))]
+        return ['property':propertyService.getOwnedProperty(params.long('id')),
+                'renters':propertyService.renters]
     }
 
     def renters() {
@@ -44,14 +45,8 @@ class PropertyController {
         redirect(action: "list")
     }
 
-//    @RequestMapping("/leaseto/{renterListingId}")
-//    @ResponseBody
-//    public SimpleResponse lease(@PathVariable String renterListingId) {
-//        try {
-//            renterListingService.leaseToRenter(renterListingId);
-//            return new SimpleResponse(true, "Property leased");
-//        } catch (InvalidPropertyException e) {
-//            return new SimpleResponse(false, e.getMessage());
-//        }
-//    }
+    def lease() {
+        propertyService.lease(params.long("id"))
+        redirect(action: "list")
+    }
 }

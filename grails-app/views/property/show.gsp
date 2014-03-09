@@ -24,16 +24,19 @@
                 <dd class="text-right">${property.propertyType.name}</dd>
                 <dt>Quality</dt>
                 <dd class="text-right">${property.quality.name}</dd>
-                <dt>Units</dt>
-                <dd class="text-right">${property.numOfUnits}</dd>
+                <dt>Renters / Units</dt>
+                <dd class="text-right">${renters.size()} / ${property.numOfUnits}</dd>
                 <dt>Value</dt>
                 <dd class="text-right">${FormatUtils.currencyString(property.value)}</dd>
                 <dt>Mortgage payment</dt>
                 <dd class="text-right">${FormatUtils.currencyString(property.mortgagePayment)}</dd>
                 <dt>Rental Income</dt>
-                <dd class="text-right>${FormatUtils.currencyString(property.rentalIncome)}</dd>
+                <dd class="text-right">${FormatUtils.currencyString(property.rentalIncome)}</dd>
             </dl>
         </div>
+    </div>
+    <div class="bold">
+        <g:link action="renters" id="${property.id}">Find Renters</g:link>
     </div>
     </g:if>
 </body>

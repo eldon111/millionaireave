@@ -18,12 +18,13 @@ class PropertyService extends BaseService implements TurnSensitive {
     }
 
     public MyProperty getOwnedProperty(long propertyId) {
-        ownedProperties.each {
-            if (it.id == propertyId) {
-                return it
-            }
-        }
-        return null
+        MyProperty.findByIdAndUser(propertyId, user)
+//        ownedProperties.each {
+//            if (it.id == propertyId) {
+//                return it
+//            }
+//        }
+//        return null
     }
 
 	public List<MyProperty> getAvailableProperties() {
@@ -111,6 +112,17 @@ class PropertyService extends BaseService implements TurnSensitive {
 		property.save()
 		return property
 	}
+
+    public void lease(long listingId) {
+        RenterListing renterListing = RenterListing.get(listingId)
+        if (renterListing.myProperty.numOfUnits <=
+                Renter.findAllByMyProperty(renterListing.myProperty).size()) {
+            return
+        }
+        renterListing.renter.myProperty = renterListing.myProperty
+        renterListing.renter.save()
+        renterListing.delete()
+    }
 
 	public List<Renter> getRenters() {
         Renter.findAllByMyPropertyInList(ownedProperties)

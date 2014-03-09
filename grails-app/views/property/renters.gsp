@@ -8,7 +8,8 @@
     <div class="row">
         <g:each in="${renterListings}" var="renterListing">
             <div class="col-xs-12">
-                ${renterListing.renter.name}: ${FormatUtils.currencyString(renterListing.renter.monthlyPayment)}
+                <g:link action="lease" id="${renterListing.id}">${renterListing.renter.name}:</g:link>
+                ${FormatUtils.currencyString(renterListing.renter.monthlyPayment)}
             </div>
         </g:each>
     </div>

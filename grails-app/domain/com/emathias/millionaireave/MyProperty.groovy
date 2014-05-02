@@ -23,7 +23,7 @@ class MyProperty {
 //		for (Renter renter : renters) {
 //			total += renter.monthlyPayment
 //		}
-        renters.sum {it.monthlyPayment} as int
+        renters.sum {it.monthlyPayment} as Integer ?: 0
 //		return total
     }
 

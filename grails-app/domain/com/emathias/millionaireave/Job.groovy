@@ -11,5 +11,6 @@ class Job {
     static belongsTo = [User]
 
     static constraints = {
+		user nullable: true
     }
 }

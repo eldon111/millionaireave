@@ -1,13 +1,13 @@
 <div style="margin-bottom: 10px">
-    <ul class="nav nav-pills nav-justified bold">
-        <li class="${myPropertiesActive}">
-            <g:link action="list">My Properties</g:link>
-        </li>
-        <li class="${buyPropertiesActive}">
-            <g:link action="available">Buy Properties</g:link>
-        </li>
-        <li class="${sellPropertiesActive}">
-            <g:link action="sell">Sell Properties</g:link>
-        </li>
-    </ul>
+    <div class="btn-group btn-group-justified bold">
+        %{--<li class="${myPropertiesActive}">--}%
+            <g:link action="list" class="btn btn-default ${myPropertiesActive?'btn-primary':''}">My Properties</g:link>
+        %{--</li>--}%
+        %{--<li class="${buyPropertiesActive}">--}%
+            <g:link action="available" class="btn btn-default ${buyPropertiesActive?'btn-primary':''}">Buy Properties</g:link>
+        %{--</li>--}%
+        %{--<li class="${sellPropertiesActive}">--}%
+            <g:link action="sell" class="btn btn-default ${sellPropertiesActive?'btn-primary':''}">Sell Properties</g:link>
+        %{--</li>--}%
+    </div>
 </div>

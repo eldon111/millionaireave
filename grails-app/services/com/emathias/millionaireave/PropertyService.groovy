@@ -84,7 +84,7 @@ class PropertyService extends BaseService implements TurnSensitive {
 
 		while (realtyListings.size() != newTarget) {
 			if (realtyListings.size() < newTarget) {
-				MyProperty property = generateRandomMyPropertyProperties()
+				MyProperty property = generateRandomMyProperty()
 				RealtyListing realtyListing = new RealtyListing(myProperty: property, user: getUser())
 				realtyListings.add(realtyListing);
 			} else {
@@ -96,13 +96,13 @@ class PropertyService extends BaseService implements TurnSensitive {
 	void replaceRandomProperties(List<RealtyListing> realtyListings) {
 		realtyListings.each {
 			if (Math.random() < REFRESH_CHANCE) {
-				it.myProperty.properties = generateRandomMyPropertyProperties();
+				it.myProperty.properties = generateRandomMyProperty();
 				it.save()
 			}
 		}
 	}
 
-	private static MyProperty generateRandomMyPropertyProperties() {
+	private static MyProperty generateRandomMyProperty() {
 		MyProperty property = new MyProperty()
 		property.name = RandomStringUtils.randomAscii(10)
 		property.numOfUnits = RandomUtils.nextInt(4) + 1

@@ -8,6 +8,7 @@ class UrlMappings {
         }
 
         "/"(controller: "main")
+		"/endturn"(controller: "main", action: "endturn")
         "500"(view:'main/error')
 
 		"/login/auth" {

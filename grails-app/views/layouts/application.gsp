@@ -49,7 +49,7 @@
                         </g:if>
                         <div>
                             <a href="/endturn" id="btnEndTurn" class="btn btn-primary btn-sm pull-right"
-                               style="margin-right:5px;margin-bottom:5px;">End Turn</a>
+                               style="margin:5px;">End Turn</a>
                         </div>
                     </div>
                     <h1 class="hidden-xs col-sm-7 pull-left clickable link">

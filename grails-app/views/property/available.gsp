@@ -5,7 +5,7 @@
 </head>
 
 <body>
-    <g:render template="propertyMenuTemplate" model="[buyPropertiesActive: 'active']" />
+    <g:render template="propertyMenuTemplate" model="[buyPropertiesActive: true]" />
     <div class="well well-sm">
         <g:render template="availablePropertySummaryTemplate" var="listing" collection="${listings}" />
     </div>

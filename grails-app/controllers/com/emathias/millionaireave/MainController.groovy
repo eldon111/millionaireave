@@ -6,6 +6,7 @@ class MainController {
     LoanService loanService
     BillService billService
     JobService jobService
+	UserService userService
 
     def index() {
         def model = [:]
@@ -29,4 +30,9 @@ class MainController {
 
         return model
     }
+
+	def endturn() {
+		userService.newTurn()
+		redirect(action: "index")
+	}
 }

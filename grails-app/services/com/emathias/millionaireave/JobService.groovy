@@ -12,13 +12,13 @@ class JobService extends BaseService implements TurnSensitive {
     private static final int MAX_JOBS = 5;
     private final Random random = new Random();
 
-    List<Job> getJobs() {
+    List<Job> getHeldJobs() {
         Job.findAllByUser(getUser())
     }
 
     int getJobIncome() {
         int total = 0;
-        getJobs().each {
+        getHeldJobs().each {
             total += it.getMonthlySalary();
         }
         return total;
@@ -26,7 +26,7 @@ class JobService extends BaseService implements TurnSensitive {
 
     int getJobHours() {
         int total = 0;
-        getJobs().each {
+        getHeldJobs().each {
             total += it.getHoursPerWeek();
         }
         return total;
@@ -34,7 +34,7 @@ class JobService extends BaseService implements TurnSensitive {
 
     List<String> getJobSummaries() {
         List<String> jobSummaries = new ArrayList<>();
-        getJobs().each {
+        getHeldJobs().each {
             jobSummaries.add(String.format("%s:\t%dhrs.\t%s",
                     it.getTitle(), it.getHoursPerWeek(), FormatUtils.currencyString(it.getMonthlySalary())));
         }
@@ -45,8 +45,14 @@ class JobService extends BaseService implements TurnSensitive {
         JobListing.findAllByUser(getUser())
     }
 
-    private static Map generateRandomJobProperties() {
-        [title:"title", monthlySalary:500, hoursPerWeek:40, jobSecurity:0.5f]
+    private static Job generateRandomJob() {
+		Job job = new Job()
+		job.title = "title"
+		job.monthlySalary = 500
+		job.hoursPerWeek = 40
+		job.jobSecurity = 0.5f
+		job.save()
+		return job
     }
 
     void addJob(Job job) {
@@ -55,15 +61,16 @@ class JobService extends BaseService implements TurnSensitive {
         }
     }
 
-    void applyForJob(Job job) {
-        JobListing jobListing = JobListing.findByJob job
+    void applyForJob(long jobId) {
+		Job job = Job.get(jobId)
+        JobListing jobListing = JobListing.findByJob(job)
         if (jobListing != null && !jobListing.user == user) {
             return
         }
         if (jobHours >= MAX_WEEKLY_HOURS) {
             return
         }
-        if (jobs.size() >= MAX_JOBS) {
+        if (heldJobs.size() >= MAX_JOBS) {
             return
         }
         job.setUser(user)
@@ -74,8 +81,8 @@ class JobService extends BaseService implements TurnSensitive {
     private static void replaceRandomJobs(List<JobListing> jobListings) {
         jobListings.each {
             if (Math.random() < REFRESH_CHANCE) {
-                it.properties = generateRandomJobProperties()
-                //it.getJob().mapNewValues(generateRandomJobProperties());
+                it.properties = generateRandomJob()
+                //it.getJob().mapNewValues(generateRandomJob());
             }
         }
     }
@@ -87,7 +94,7 @@ class JobService extends BaseService implements TurnSensitive {
 
         while (jobListings.size() != newTarget) {
             if (jobListings.size() < newTarget) {
-                Job job = new Job(generateRandomJobProperties());
+                Job job = generateRandomJob();
                 jobListings.add(new JobListing(user:getUser(), job:job));
             } else {
                 jobListings.remove(0);
@@ -96,8 +103,8 @@ class JobService extends BaseService implements TurnSensitive {
     }
 
     /**
-     * Randomly replaces some properties, and also may change the number of
-     * properties available
+     * Randomly replaces some jobs, and also may change the number of
+     * jobs available
      */
     void refreshJobListings() {
         List<JobListing> jobListings = getJobListings();

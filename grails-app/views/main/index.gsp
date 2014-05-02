@@ -26,7 +26,7 @@
         <div class="well well-sm">
             <div class="row">
                 <div class="col-xs-12">
-                    <strong><g:link controller="property" action="list">Jobs</g:link></strong>
+                    <strong><g:link controller="job" action="list">Jobs</g:link></strong>
                     <span class="pull-right bold">Monthly: ${FormatUtils.signedCurrencyString(jobIncome)}</span>
                 </div>
                 <div class="col-xs-5 col-sm-3">

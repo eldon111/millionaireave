@@ -25,7 +25,7 @@
                 <dt>Quality</dt>
                 <dd class="text-right">${property.quality.name}</dd>
                 <dt>Renters / Units</dt>
-                <dd class="text-right">${renters.size()} / ${property.numOfUnits}</dd>
+                <dd class="text-right">${property.renters.size()} / ${property.numOfUnits}</dd>
                 <dt>Value</dt>
                 <dd class="text-right">${FormatUtils.currencyString(property.value)}</dd>
                 <dt>Mortgage payment</dt>

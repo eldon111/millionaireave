@@ -12,6 +12,10 @@ class JobController {
 		return ['jobs': jobService.heldJobs] //, 'rentersByProperty':rentersByProperty]
 	}
 
+	def show() {
+		['job':jobService.getHeldJob(params.long('id'))]
+	}
+
 	def available() {
 		//TODO: remove after testing
 		jobService.refreshJobListings()

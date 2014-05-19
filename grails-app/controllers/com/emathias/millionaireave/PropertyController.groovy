@@ -16,12 +16,11 @@ class PropertyController {
             rentersByProperty[it.id] = propertyService.getRentersInProperty(it)
         }
 
-        return ['properties':ownedProperties, 'rentersByProperty':rentersByProperty]
+        ['properties':ownedProperties, 'rentersByProperty':rentersByProperty]
     }
 
     def show() {
-        return ['property':propertyService.getOwnedProperty(params.long('id')),
-                'renters':propertyService.renters]
+		['property':propertyService.getOwnedProperty(params.long('id')), 'renters':propertyService.renters]
     }
 
     def renters() {
@@ -29,8 +28,7 @@ class PropertyController {
         renterService.refreshRenterListings();
 
         long propertyId = params.long('id');
-        return ['renterListings':renterService.getRenterListings(propertyId),
-                'property':propertyService.getOwnedProperty(propertyId)]
+        ['renterListings':renterService.getRenterListings(propertyId), 'property':propertyService.getOwnedProperty(propertyId)]
     }
 
 	def available() {

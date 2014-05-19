@@ -13,8 +13,12 @@ class JobService extends BaseService implements TurnSensitive {
     private final Random random = new Random();
 
     List<Job> getHeldJobs() {
-        Job.findAllByUser(getUser())
+        Job.findAllByUser(user)
     }
+
+	public Job getHeldJob(long jobId) {
+		Job.findByIdAndUser(jobId, user)
+	}
 
     int getJobIncome() {
         int total = 0;

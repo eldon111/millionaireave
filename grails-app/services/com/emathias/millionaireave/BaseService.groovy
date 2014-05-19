@@ -14,7 +14,7 @@ public abstract class BaseService {
 		try {
             User u = (User) SecurityContextHolder.getContext().getAuthentication().getPrincipal()
             return User.get(u.id)
-		} catch (Exception e) {
+		} catch (e) {
 			User user = createAnonymousUser(RandomStringUtils.randomAlphanumeric(20)).save(flush: true);
 			OpenIDAuthenticationToken token = new OpenIDAuthenticationToken(user, user.authorities, "url", null);
 			SecurityContextHolder.getContext().setAuthentication(token);

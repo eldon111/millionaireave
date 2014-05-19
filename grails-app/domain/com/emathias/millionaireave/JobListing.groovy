@@ -8,6 +8,7 @@ class JobListing {
     static belongsTo = [User, Job]
 
     static constraints = {
-        job unique: true
+        job unique: true, nullable: false
+		user nullable: false
     }
 }

@@ -1,31 +1,33 @@
 package com.emathias.millionaireave
 
+import com.emathias.millionaireave.exceptions.InsufficientFundsException
+import com.emathias.millionaireave.exceptions.InvalidAmountException
 import grails.transaction.Transactional
 
 @Transactional
 class LoanService extends BaseService {
 
-    List<Loan> getLoans() {
+    List<Loan> getLoans(User user) {
         Loan.findAllByUser(user)
     }
 
-    int getLoanOutgo() {
+    int getLoanOutgo(User user) {
         int total = 0;
-        loans.each {
+        getLoans(user).each {
             total -= it.getMonthlyPayment();
         }
         return total;
     }
 
-    int getLoansBalance() {
+    int getLoansBalance(User user) {
         int total = 0;
-        loans.each {
+        getLoans(user).each {
             total -= it.balance;
         }
         return total;
     }
 
-    void applyForLoan(int amount) {
+    void applyForLoan(int amount, User user) {
         Loan loan = new Loan(
                 user: user,
                 name: "bank loan",
@@ -39,19 +41,33 @@ class LoanService extends BaseService {
 
     void makeLoanPayment(Loan loan, int amount) {
         if (loan.balance < amount) {
-            return
+            throw new InvalidAmountException("")
         }
         if (amount <= 0) {
-            return
+            throw new InvalidAmountException("")
         }
-        if (user.cash < amount) {
-            return
+        if (loan.user.cash < amount) {
+            throw new InsufficientFundsException("")
         }
         loan.balance -= amount
-        user.cash -=amount
+        loan.user.cash -=amount
         loan.save()
-        user.save()
+        loan.user.save()
     }
+
+	void makeMonthlyLoanPayment(Loan loan) {
+		if (loan.monthlyPayment < loan.balance) {
+			makeLoanPayment(loan, loan.monthlyPayment)
+		} else {
+			makeLoanPayment(loan, loan.balance)
+		}
+	}
+
+	void makeAllMonthlyLoanPayments(User user) {
+		Loan.findAllByUser(user).each {
+			makeMonthlyLoanPayment(it)
+		}
+	}
 
     def getLoan(long loanId) {
         Loan.get(loanId)

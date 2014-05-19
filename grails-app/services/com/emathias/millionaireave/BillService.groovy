@@ -5,15 +5,22 @@ import grails.transaction.Transactional
 @Transactional
 class BillService extends BaseService {
 
-    List<Bill> getBills() {
-        Bill.findAllByUser(getUser())
+    List<Bill> getBills(User user) {
+        Bill.findAllByUser(user)
     }
 
-    int getBillOutgo() {
+    int getBillOutgo(User user) {
         int total = 0;
-        getBills().each {
+        getBills(user).each {
             total += it.getMonthlyPayment();
         }
         return total;
     }
+
+	void payAllBills(User user) {
+		Bill.findAllByUser(user).each {
+			user.cash -= it.monthlyPayment
+			user.save()
+		}
+	}
 }

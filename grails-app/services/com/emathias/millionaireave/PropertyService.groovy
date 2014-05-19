@@ -13,26 +13,21 @@ class PropertyService extends BaseService implements TurnSensitive {
 
 	Random random = new Random()
 
-    public List<MyProperty> getOwnedProperties() {
+    public List<MyProperty> getOwnedProperties(User user) {
         MyProperty.findAllByUser(user)
     }
 
-    public MyProperty getOwnedProperty(long propertyId) {
+    public MyProperty getOwnedProperty(long propertyId, User user) {
         MyProperty.findByIdAndUser(propertyId, user)
-//        ownedProperties.each {
-//            if (it.id == propertyId) {
-//                return it
-//            }
-//        }
-//        return null
     }
 
-	public List<MyProperty> getAvailableProperties() {
-		realtyListings.collect { it.myProperty };
+	public List<MyProperty> getAvailableProperties(User user) {
+		getRealtyListings(user).collect { it.myProperty };
 	}
 
     public void purchaseProperty(long listingId, boolean cashPurchase) {
         RealtyListing realtyListing = RealtyListing.get(listingId)
+		User user = realtyListing.user
         Loan mortgage
         if (!cashPurchase) {
             mortgage = generateMortgageForProperty(realtyListing.myProperty)
@@ -66,12 +61,12 @@ class PropertyService extends BaseService implements TurnSensitive {
         )
     }
 
-    public List<RealtyListing> getRealtyListings() {
+    public List<RealtyListing> getRealtyListings(User user) {
 		RealtyListing.findAllByUser(user)
 	}
 
-	void refreshAvailableProperties() {
-		List<RealtyListing> realtyListings = realtyListings;
+	void refreshAvailableProperties(User user) {
+		List<RealtyListing> realtyListings = getRealtyListings(user);
 		replaceRandomProperties(realtyListings);
 		ensureTargetPropertyCount(realtyListings);
 		RealtyListing.saveAll(realtyListings)
@@ -124,40 +119,40 @@ class PropertyService extends BaseService implements TurnSensitive {
         renterListing.delete()
     }
 
-	public List<Renter> getRenters() {
-        Renter.findAllByMyPropertyInList(ownedProperties)
+	public List<Renter> getRenters(User user) {
+        Renter.findAllByMyPropertyInList(getOwnedProperties(user))
     }
 
     public List<Renter> getRentersInProperty(MyProperty myProperty) {
 		Renter.findAllByMyProperty(myProperty)
     }
 
-    public int getRentalIncome() {
+    public int getRentalIncome(User user) {
         int total = 0
-        renters.each {
+        getRenters(user).each {
             total += it.monthlyPayment
         }
         total
     }
 
-    public int getNumOfRenters() {
-        return renters.size()
+    public int getNumOfRenters(User user) {
+        return getRenters(user).size()
     }
 
-    public int getMaxNumOfRenters() {
+    public int getMaxNumOfRenters(User user) {
         int total = 0
-        ownedProperties.each {
+        getOwnedProperties(user).each {
             total += it.numOfUnits
         }
         total
     }
 
-    public int getNumOfProperties() {
-        return ownedProperties.size()
+    public int getNumOfProperties(User user) {
+        return getOwnedProperties(user).size()
     }
 
 	@Override
-	void newTurn() {
-		refreshAvailableProperties()
+	void newTurn(User user) {
+		refreshAvailableProperties(user)
 	}
 }

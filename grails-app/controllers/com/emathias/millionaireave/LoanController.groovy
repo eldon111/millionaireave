@@ -15,7 +15,7 @@ class LoanController {
     def apply() {
         int amount = params.int('amount')
         if (amount) {
-            loanService.applyForLoan(amount)
+            loanService.applyForLoan(amount, loanService.user)
         }
 
         // TODO: no view, only data response

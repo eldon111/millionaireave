@@ -20,10 +20,11 @@ class RenterService extends BaseService implements TurnSensitive {
     }
 
     def leaseToRenter(String renterListingId) throws InvalidPropertyException {
-        List<MyProperty> properties = propertyService.ownedProperties
+//        List<MyProperty> properties = propertyService.ownedProperties
 
         RenterListing renterListing = RenterListing.get(renterListingId);
-        List<Renter> renters = Renter.findAllByProperty(renterListing.myProperty);
+		List<Renter> renters = renterListing.myProperty.renters
+//        List<Renter> renters = Renter.findAllByMyProperty(renterListing.myProperty);
 
 //		for (MyProperty myProperty : properties) {
 //			for (RenterListing renterListing : getRenterListings(myProperty.getId())) {
@@ -33,7 +34,7 @@ class RenterService extends BaseService implements TurnSensitive {
         }
 
 //		renters.add(renterListing.getRenter());
-        renterListing.renter.setProperty(renterListing.myProperty)
+        renterListing.renter.setMyProperty(renterListing.myProperty)
         renterListing.renter.save()
         renterListing.delete()
 
@@ -82,8 +83,8 @@ class RenterService extends BaseService implements TurnSensitive {
      * Randomly replaces some properties, and also may change the number of
      * properties available
      */
-    public void refreshRenterListings() {
-        propertyService.ownedProperties.each {
+    public void refreshRenterListings(User user) {
+        propertyService.getOwnedProperties(user).each {
             List<RenterListing> renterListings = getRenterListings(it.id);
             replaceRandomRenters(renterListings);
             ensureTargetRenterCount(renterListings, it);
@@ -92,7 +93,7 @@ class RenterService extends BaseService implements TurnSensitive {
     }
 
     @Override
-    public void newTurn() {
-        refreshRenterListings();
+    public void newTurn(User user) {
+        refreshRenterListings(user);
     }
 }

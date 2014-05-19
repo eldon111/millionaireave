@@ -9,7 +9,7 @@ class JobController {
 	}
 
 	def list() {
-		return ['jobs': jobService.heldJobs] //, 'rentersByProperty':rentersByProperty]
+		['jobs': jobService.getHeldJobs(jobService.user)]
 	}
 
 	def show() {
@@ -18,9 +18,9 @@ class JobController {
 
 	def available() {
 		//TODO: remove after testing
-		jobService.refreshJobListings()
+		jobService.refreshJobListings(jobService.user)
 
-		[listings: jobService.jobListings]
+		[listings: jobService.getJobListings(jobService.user)]
 	}
 
 	def apply() {

@@ -29,7 +29,7 @@ environments {
     production {
         dataSource {
             dbCreate = "update"
-            url = "jdbc:mysql://millionaireave-dev.cxgg03a7sxcz.us-east-1.rds.amazonaws.com:3306/ma_dev"
+            url = "jdbc:mysql://mysqldb.cxgg03a7sxcz.us-east-1.rds.amazonaws.com:3306/ma_dev"
 			driverClassName = "com.mysql.jdbc.Driver"
 			username = "mauser"
 			password = "mapassword"
